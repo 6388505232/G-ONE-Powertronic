@@ -583,7 +583,7 @@ function initContactForm() {
       let message = document.getElementById("message").value;
 
       // Format WhatsApp message
-      let whatsappMessage = `Hello, I want to contact you:%0A
+      let whatsappMessage = `Hello, I want your Solar Service:%0A
 *Name:* ${name}%0A
 *Email:* ${email}%0A
 *Phone:* ${phone}%0A
@@ -600,3 +600,19 @@ function initContactForm() {
     });
   }
 }
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const gallery = document.querySelector(".gallery");
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        gallery.classList.add("active");
+        observer.unobserve(gallery);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  observer.observe(gallery);
+});
